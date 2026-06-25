@@ -1,0 +1,96 @@
+.features-section {
+  background-color: var(--bg-primary);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  position: relative;
+  z-index: 10;
+}
+
+.features-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.feature-col {
+  padding: 3rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  transition: var(--transition-normal);
+  position: relative;
+}
+
+.feature-col:not(:last-child) {
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.feature-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.feature-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.feature-icon {
+  color: var(--accent);
+  filter: drop-shadow(0 0 5px rgba(255, 59, 0, 0.2));
+  transition: var(--transition-fast);
+}
+
+.feature-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--text-primary);
+}
+
+.feature-number {
+  font-size: 0.7rem;
+  color: var(--text-tertiary);
+  letter-spacing: 1px;
+}
+
+.feature-desc {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+/* Hover effects */
+.feature-col:hover {
+  background: rgba(255, 59, 0, 0.01);
+}
+
+.feature-col:hover .feature-icon {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 8px rgba(255, 59, 0, 0.5));
+}
+
+.feature-col:hover .feature-number {
+  color: var(--accent);
+}
+
+/* Responsiveness */
+@media (max-width: 992px) {
+  .feature-col {
+    padding: 2rem 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .features-container {
+    grid-template-columns: 1fr;
+  }
+  .feature-col:not(:last-child) {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+}
